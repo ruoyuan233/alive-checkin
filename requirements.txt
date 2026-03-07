@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+twilio
+python-dotenv
+email-validator
+jinja2

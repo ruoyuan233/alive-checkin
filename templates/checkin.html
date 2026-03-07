@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alive Checkin</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="checkin-page-body">
+  <main class="checkin-page">
+    <div class="checkin-panel">
+      <div class="checkin-eyebrow">Alive Checkin</div>
+      <h1 class="checkin-title">I AM ALIVE</h1>
+      <p class="checkin-subtitle">Tap once to send a check-in.</p>
+
+      <div class="checkin-status">
+        <div class="status-label">Last checkin</div>
+        <div id="lastCheckinTime">Loading...</div>
+        <div id="lastCheckinHours"></div>
+      </div>
+
+      <button class="checkin-big-button" onclick="quickCheckin()">CHECK IN</button>
+
+      <div id="quickMsg" class="checkin-message"></div>
+    </div>
+  </main>
+
+  <script>
+    function getSavedKey() {
+      return localStorage.getItem("alive_api_key") || "";
+    }
+
+    async function loadStatus() {
+      const key = getSavedKey();
+
+      if (!key) {
+        document.getElementById("lastCheckinTime").textContent = "No API key";
+        document.getElementById("lastCheckinHours").textContent = "";
+        return;
+      }
+
+      try {
+        const res = await fetch("/status", {
+          headers: {
+            "X-API-Key": key
+          }
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail ? JSON.stringify(data.detail, null, 2) : JSON.stringify(data, null, 2));
+        }
+
+        if (!data.last_checkin) {
+          document.getElementById("lastCheckinTime").textContent = "No checkin yet";
+          document.getElementById("lastCheckinHours").textContent = "";
+          return;
+        }
+
+        document.getElementById("lastCheckinTime").textContent =
+          new Date(data.last_checkin).toLocaleString();
+
+        document.getElementById("lastCheckinHours").textContent =
+          data.hours_since_checkin.toFixed(1) + " hours ago";
+      } catch (err) {
+        document.getElementById("lastCheckinTime").textContent = "Status error";
+        document.getElementById("lastCheckinHours").textContent = "";
+      }
+    }
+
+    async function quickCheckin() {
+      let key = getSavedKey();
+
+      if (!key) {
+        key = prompt("Enter API key");
+        if (!key) {
+          document.getElementById("quickMsg").textContent = "No API key provided.";
+          return;
+        }
+        localStorage.setItem("alive_api_key", key.trim());
+        key = key.trim();
+      }
+
+      const msg = document.getElementById("quickMsg");
+      msg.textContent = "Sending...";
+
+      try {
+        const res = await fetch("/checkin", {
+          method: "POST",
+          headers: {
+            "X-API-Key": key
+          }
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail ? JSON.stringify(data.detail, null, 2) : JSON.stringify(data, null, 2));
+        }
+
+        msg.textContent = "Checkin success at " + data.time;
+        await loadStatus();
+      } catch (err) {
+        msg.textContent = "Checkin failed: " + err.message;
+      }
+    }
+
+    loadStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  margin: 0;
+}
+
+.page {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px;
+  font: inherit;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.primary {
+  background: #222;
+  color: white;
+}
+
+.secondary {
+  background: #eee;
+  color: #222;
+}
+
+.success {
+  color: #0a7a2f;
+}
+
+.danger {
+  color: #b42318;
+}
+
+pre {
+  background: #f7f7f7;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.message {
+  margin-top: 12px;
+}
+
+.checkin-page-body {
+  margin: 0;
+  min-height: 100vh;
+  background: #111;
+  color: #fff;
+}
+
+.checkin-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.checkin-panel {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.checkin-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.checkin-title {
+  font-size: 40px;
+  line-height: 1.1;
+  margin: 0 0 12px 0;
+}
+
+.checkin-subtitle {
+  margin: 0 0 28px 0;
+  opacity: 0.75;
+}
+
+.checkin-big-button {
+  width: 100%;
+  padding: 24px;
+  font-size: 28px;
+  font-weight: bold;
+  border: none;
+  border-radius: 18px;
+  background: #22c55e;
+  color: #fff;
+  cursor: pointer;
+}
+
+.checkin-big-button:active {
+  transform: scale(0.98);
+}
+
+.checkin-message {
+  margin-top: 24px;
+  font-size: 16px;
+  opacity: 0.9;
+  word-break: break-word;
+}
+
+.checkin-status{
+margin-bottom:30px;
+}
+
+.status-label{
+font-size:14px;
+opacity:0.6;
+margin-bottom:4px;
+}
+
+#lastCheckinTime{
+font-size:20px;
+font-weight:600;
+}
+
+#lastCheckinHours{
+font-size:14px;
+opacity:0.7;
+margin-top:4px;
+}

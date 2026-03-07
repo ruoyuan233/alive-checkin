@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alive Checkin</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="page">
+    <h1>Alive Checkin</h1>
+
+    <section class="card">
+      <h2>API Key</h2>
+      <input id="apiKey" type="password" placeholder="Enter X-API-Key" />
+      <div class="row">
+        <button class="secondary" onclick="saveKey()">Save Key</button>
+        <button class="secondary" onclick="clearKey()">Clear Key</button>
+      </div>
+      <div id="keyMsg" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Status</h2>
+      <div class="row">
+        <button class="secondary" onclick="loadStatus()">Refresh Status</button>
+      </div>
+      <pre id="statusBox">Please enter an API key first.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Actions</h2>
+      <div class="row">
+        <button class="primary" onclick="doCheckin()">Check In</button>
+        <button class="secondary" onclick="scanNow()">Scan & Notify</button>
+      </div>
+      <div id="actionMsg" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+
+      <label>Email for notification</label>
+      <input id="settingsEmail" type="email" placeholder="example@email.com">
+
+      <label>Timeout hours</label>
+      <input id="settingsTimeout" type="number" placeholder="72">
+
+      <div class="row">
+        <button class="secondary" onclick="loadSettings()">Load Settings</button>
+        <button class="primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+
+      <div id="settingsMsg" class="message"></div>
+   </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
