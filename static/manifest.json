@@ -1,0 +1,8 @@
+{
+  "name": "Alive Checkin",
+  "short_name": "Checkin",
+  "start_url": "/checkin_page",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#22c55e"
+}
