@@ -293,12 +293,12 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # =========================
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 
 @app.get("/checkin_page", response_class=HTMLResponse)
 def checkin_page(request: Request):
-    return templates.TemplateResponse("checkin.html", {"request": request})
+    return templates.TemplateResponse(request, "checkin.html")
 
 
 @app.post("/checkin")
