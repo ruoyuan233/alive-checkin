@@ -1,9 +1,12 @@
 venv/
+.venv/
+.conda/
 __pycache__/
 *.pyc
 
 .env
 checkin.db
+*.db-journal
 useful_commands.txt
 
 .vscode/

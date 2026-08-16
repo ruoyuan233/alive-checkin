@@ -1,0 +1,12 @@
+name: Alive_Checkin_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - fastapi
+  - uvicorn
+  - sqlalchemy
+  - python-dotenv
+  - email-validator
+  - jinja2
+  - pip
