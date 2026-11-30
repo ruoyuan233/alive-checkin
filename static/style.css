@@ -13,6 +13,23 @@
   background: var(--wood);
 }
 
+[hidden] { display: none !important; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset:disabled { opacity: .6; }
+.account-name { margin-inline: .5rem; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.account-hint, .field small { color: var(--muted); font-size: .9rem; }
+.account-dialog { width: min(32rem, calc(100% - 2rem)); max-height: calc(100svh - 2rem); overflow-y: auto; color: var(--cream); background: var(--surface); }
+.account-dialog::backdrop { background: rgb(12 7 4 / .78); }
+.account-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.account-tabs { display: flex; gap: .6rem; margin-block: 1rem; }
+.account-tabs .button[aria-pressed="true"] { color: var(--wood); background: var(--gold); border-color: var(--gold); }
+.account-dialog .field { margin-block: 1rem; }
+@media (max-width: 42rem) {
+  .page-nav { flex-wrap: wrap; }
+  .page-nav::before { display: none; }
+  .account-name { flex-basis: 100%; margin-top: .5rem; }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

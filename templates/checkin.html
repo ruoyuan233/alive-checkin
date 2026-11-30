@@ -1,30 +1,15 @@
 {% extends "base.html" %}
 {% block title %}快捷签到{% endblock %}
 {% block page_class %}page-quick{% endblock %}
-
 {% block head %}
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="static/manifest.json">
 {% endblock %}
-
 {% block navigation %}
   <a href="./">管理页</a>
   <a aria-current="page" href="checkin_page">快捷签到</a>
 {% endblock %}
-
 {% block details %}
-  <dialog class="settings-panel key-dialog" id="quickKeyDialog" aria-labelledby="quick-key-title">
-    <h2 id="quick-key-title">输入访问密钥</h2>
-    <form id="quickKeyForm" method="dialog">
-      <div class="field">
-        <label for="quickApiKey">API Key</label>
-        <input id="quickApiKey" type="password" placeholder="输入 API Key" autocomplete="off" required autofocus>
-      </div>
-      <div class="form-actions">
-        <button class="button button-primary" type="submit">保存并签到</button>
-        <button class="button button-quiet" id="cancelQuickKey" type="button">取消</button>
-      </div>
-    </form>
-  </dialog>
+  <p class="account-hint">请先登录自己的账号，再点击签到。登录和注册不会自动提交签到。</p>
 {% endblock %}

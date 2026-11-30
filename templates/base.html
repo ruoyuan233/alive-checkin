@@ -14,6 +14,9 @@
   <main class="page {% block page_class %}{% endblock %}">
     <nav class="page-nav" aria-label="页面导航">
       {% block navigation %}{% endblock %}
+      <span class="account-name" id="accountName">尚未登录</span>
+      <button class="button button-secondary" id="openAuth" type="button">登录 / 注册</button>
+      <button class="button button-quiet" id="logoutButton" type="button" hidden>退出登录</button>
     </nav>
 
     <section class="instrument" aria-labelledby="project-title">
@@ -47,5 +50,33 @@
 
     {% block details %}{% endblock %}
   </main>
+  <dialog class="settings-panel account-dialog" id="authDialog" aria-labelledby="authTitle">
+    <div class="account-dialog-header">
+      <h2 id="authTitle">登录账号</h2>
+      <button class="button button-quiet" id="closeAuth" type="button" aria-label="关闭账号窗口">关闭</button>
+    </div>
+    <p class="account-hint">每个账号独立计时，提醒邮箱和签到记录互不影响。</p>
+    <div class="account-tabs" role="group" aria-label="账号操作">
+      <button class="button button-secondary" id="chooseLogin" type="button" aria-pressed="true">登录</button>
+      <button class="button button-secondary" id="chooseRegister" type="button" aria-pressed="false">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div class="field">
+        <label for="username">用户名</label>
+        <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required aria-describedby="usernameHint">
+        <small id="usernameHint">3–32 个字，可使用中文、字母、数字、下划线、点和短横线。</small>
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+      </div>
+      <div class="field" id="confirmPasswordField" hidden>
+        <label for="confirmPassword">确认密码</label>
+        <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128">
+      </div>
+      <div class="form-actions"><button class="button button-primary" id="authSubmit" type="submit">登录</button></div>
+      <p class="feedback" id="authMsg" role="status"></p>
+    </form>
+  </dialog>
 </body>
 </html>

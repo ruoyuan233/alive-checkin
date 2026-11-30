@@ -1,5 +1,29 @@
 # 死了吗您内
 
+## 多账号与独立计时
+
+- 点击「登录 / 注册」自助创建账号，用户名支持 3–32 个中文、字母、数字、下划线、点或短横线，密码为 8–128 个字符。
+- 注册和登录不会自动签到。完成第一次签到后开始计时，每次签到只重置自己的计时。
+- 每个账号独立保存最近签到、提醒邮箱、超时时间和通知记录。管理页与快捷签到页共享登录状态，页面显示每秒更新的剩余时间。
+- 登录使用 HttpOnly Cookie；生产 HTTPS 会话自动设置 Secure，Cookie 路径适配 `/alive-checkin/`。会话有效期为 14 天，退出登录立即撤销。
+- 仅支持账号登录。
+
+### 仅账号登录
+
+本版本只支持用户名、密码与登录会话，已移除旧密钥认证、绑定入口和兼容逻辑。受保护接口必须先登录账号。
+
+从旧密钥模式切换时，先停止服务并备份旧 SQLite，再初始化全新的账号数据库。保留 `.env` 中的 SMTP 配置与 `DB_URL`；不再需要全局登录密钥。正常启动和后续更新不会自动清空账号数据。
+
+回滚时应先停止服务并另存当前数据库，再恢复对应的代码、数据库和配置快照。
+
+### 账号接口与开发测试
+
+账号接口为 `POST /auth/register`、`POST /auth/login`、`POST /auth/logout` 和 `GET /auth/me`。浏览器请求使用同源 Cookie，所有写请求附加 `X-Requested-With: AliveCheckin`，注册和登录发送 JSON。`/status`、`/checkin`、`/settings`、`/scan_and_notify` 由当前登录账号决定数据范围，不接受前端指定其他用户。
+
+运行 `python -m pip install -r requirements-dev.txt` 后执行 `python -m pytest -q`。测试使用临时 SQLite，并模拟 SMTP，覆盖账号隔离、独立计时、通知去重与失败重试、旧密钥失效、会话过期与注销、跨站请求限制。设置 `ENABLE_AUTO_SCAN=0` 可在本地预览时停用后台扫描；正式运行保持默认值 `1`。
+
+提醒仍使用服务器原有 SMTP 配置。密码使用独立随机盐和 PBKDF2-SHA256（600,000 轮），会话数据库仅保存令牌摘要；账号接口有单进程、按来源 IP 的尝试频率限制。
+
 一个简单的存活签到系统。
 
 用户需要定期进行签到；如果超过设定时间仍未签到，系统会自动向预设联系人发送邮件提醒。
@@ -105,8 +129,6 @@ python -c "import fastapi, pydantic_core; print('deps ok')"
 在项目根目录创建 `.env` 文件：
 
 ```env
-API_KEY=your_api_key
-
 QQ_SMTP_USER=your_email@qq.com
 QQ_SMTP_PASS=your_smtp_authorization_code
 QQ_SMTP_HOST=smtp.qq.com
@@ -247,8 +269,6 @@ python -c "import fastapi, pydantic_core; print('deps ok')"
 在项目根目录创建 `.env` 文件：
 
 ```env
-API_KEY=your_api_key
-
 QQ_SMTP_USER=your_email@qq.com
 QQ_SMTP_PASS=your_smtp_authorization_code
 QQ_SMTP_HOST=smtp.qq.com
@@ -315,22 +335,7 @@ python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 
 立即执行一次超时检查。
 
-PowerShell 示例：
-
-```powershell
-$apiKey = "your_api_key"
-Invoke-WebRequest -UseBasicParsing -Method Post http://127.0.0.1:8000/scan_and_notify -Headers @{ "X-API-Key" = $apiKey }
-```
-
----
-
-# API Key
-
-部分接口需要在请求头中携带：
-
-```text
-X-API-Key: your_api_key
-```
+浏览器登录后自动携带同源 Cookie。写操作附加 `X-Requested-With: AliveCheckin`。未登录请求返回 HTTP 401。
 
 ---
 
@@ -341,7 +346,7 @@ X-API-Key: your_api_key
 - 项目默认使用 SQLite，适合个人或轻量部署
 - 若直接暴露 Uvicorn，需要在云服务器安全组中开放 8000 端口
 - 如果使用 Nginx 反向代理，推荐仅开放 80 / 443 端口
-- 当前版本每次签到只会触发一次超时提醒。如果某次提醒发送失败但已经写入通知记录，修复 SMTP 后需要重新签到再测试，或者清理对应的 `notifications` 记录。
+- 每个账号的每次签到只会成功发送一次超时提醒。邮件发送失败时会在后续扫描中重试，不影响其他账号的检查。
 
 ---
 

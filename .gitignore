@@ -7,6 +7,10 @@ __pycache__/
 .env
 checkin.db
 *.db-journal
+*.db-wal
+*.db-shm
+.accounts-backups/
+.pytest_cache/
 useful_commands.txt
 
 .vscode/

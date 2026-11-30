@@ -15,7 +15,9 @@
   <div class="settings-grid">
     <section class="settings-panel" aria-labelledby="settings-title">
       <h2 id="settings-title">提醒设置</h2>
+      <p class="account-hint">只影响当前账号。未签到时不会开始计时。</p>
       <form id="settingsForm">
+        <fieldset id="settingsFields" disabled>
         <div class="settings-fields">
           <div class="field">
             <label for="settingsEmail">提醒邮箱</label>
@@ -24,7 +26,7 @@
           <div class="field">
             <label for="settingsTimeout">超时时间</label>
             <div class="field-with-unit">
-              <input id="settingsTimeout" type="number" step="any" placeholder="72" aria-describedby="timeoutUnit">
+              <input id="settingsTimeout" type="number" min="0.001" max="8760" step="any" placeholder="72" aria-describedby="timeoutUnit" required>
               <span id="timeoutUnit">小时</span>
             </div>
           </div>
@@ -33,23 +35,16 @@
           <button class="button button-secondary" type="submit">保存设置</button>
           <button class="button button-quiet" id="loadSettings" type="button">重新读取</button>
         </div>
+        </fieldset>
         <p class="feedback" id="settingsMsg" role="status"></p>
       </form>
     </section>
 
-    <section class="settings-panel" aria-labelledby="key-title">
-      <h2 id="key-title">访问密钥</h2>
-      <form id="keyForm">
-        <div class="field">
-          <label for="apiKey">API Key</label>
-          <input id="apiKey" type="password" placeholder="输入 API Key" autocomplete="off" required>
-        </div>
-        <div class="form-actions">
-          <button class="button button-secondary" type="submit">保存密钥</button>
-          <button class="button button-quiet" id="clearKey" type="button">清除密钥</button>
-        </div>
-        <p class="feedback" id="keyMsg" role="status"></p>
-      </form>
+    <section class="settings-panel" aria-labelledby="account-help-title">
+      <h2 id="account-help-title">自己的签到节奏</h2>
+      <p>注册账号后，设置你的提醒邮箱和超时时间，再完成第一次签到。</p>
+      <p>每次签到都会重新开始你的计时。到期仍未签到时，系统会向你设置的邮箱发送提醒。</p>
+      <p class="account-hint">管理页与快捷签到页使用同一登录状态。使用完公共设备后，请退出登录。</p>
     </section>
   </div>
 {% endblock %}
