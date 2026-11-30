@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241812">
+  <title>{% block title %}{% endblock %} · 死了吗您内</title>
+  <link rel="icon" href="static/desk-clock.png" type="image/png">
+  <link rel="stylesheet" href="static/style.css">
+  {% block head %}{% endblock %}
+  <script src="static/app.js" defer></script>
+</head>
+<body>
+  <main class="page {% block page_class %}{% endblock %}">
+    <nav class="page-nav" aria-label="页面导航">
+      {% block navigation %}{% endblock %}
+    </nav>
+
+    <section class="instrument" aria-labelledby="project-title">
+      <div class="instrument-content">
+        <h1 id="project-title">死了吗您内</h1>
+
+        <div class="readout" role="status" aria-atomic="true">
+          <div class="readout-header">
+            <span class="readout-label">签到状态</span>
+            <span class="status-chip" id="checkinState" data-tone="neutral">正在读取</span>
+          </div>
+          <div class="readout-time">
+            <span class="readout-label">最近签到</span>
+            <time id="lastCheckinTime" hidden></time>
+            <span id="noCheckinTime">—</span>
+          </div>
+          <p class="status-detail" id="lastCheckinHours"></p>
+        </div>
+
+        <div class="instrument-actions">
+          <button class="button button-primary checkin-button" id="checkinButton" type="button">立即签到</button>
+          {% block actions %}{% endblock %}
+        </div>
+        <p class="feedback checkin-feedback" id="checkinMsg" role="status"></p>
+      </div>
+
+      <div class="clock-display" aria-hidden="true">
+        <img src="static/desk-clock.png" width="345" height="451" alt="">
+      </div>
+    </section>
+
+    {% block details %}{% endblock %}
+  </main>
+</body>
+</html>

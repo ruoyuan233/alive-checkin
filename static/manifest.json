@@ -1,8 +1,8 @@
 {
-  "name": "Alive Checkin",
-  "short_name": "Checkin",
-  "start_url": "/checkin_page",
+  "name": "死了吗您内 · 快捷签到",
+  "short_name": "快捷签到",
+  "start_url": "../checkin_page",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#22c55e"
+  "background_color": "#241812",
+  "theme_color": "#241812"
 }

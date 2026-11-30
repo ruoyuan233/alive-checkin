@@ -1,60 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alive Checkin</title>
-  <link rel="stylesheet" href="/static/style.css" />
-</head>
-<body>
-  <main class="page">
-    <h1>Alive Checkin</h1>
+{% extends "base.html" %}
+{% block title %}管理页{% endblock %}
 
-    <section class="card">
-      <h2>API Key</h2>
-      <input id="apiKey" type="password" placeholder="Enter X-API-Key" />
-      <div class="row">
-        <button class="secondary" onclick="saveKey()">Save Key</button>
-        <button class="secondary" onclick="clearKey()">Clear Key</button>
-      </div>
-      <div id="keyMsg" class="message"></div>
+{% block navigation %}
+  <a aria-current="page" href="./">管理页</a>
+  <a href="checkin_page">快捷签到</a>
+{% endblock %}
+
+{% block actions %}
+  <button class="button button-secondary" id="refreshStatus" type="button">刷新状态</button>
+  <button class="button button-secondary" id="scanButton" type="button">检查并通知</button>
+{% endblock %}
+
+{% block details %}
+  <div class="settings-grid">
+    <section class="settings-panel" aria-labelledby="settings-title">
+      <h2 id="settings-title">提醒设置</h2>
+      <form id="settingsForm">
+        <div class="settings-fields">
+          <div class="field">
+            <label for="settingsEmail">提醒邮箱</label>
+            <input id="settingsEmail" type="email" placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="settingsTimeout">超时时间</label>
+            <div class="field-with-unit">
+              <input id="settingsTimeout" type="number" step="any" placeholder="72" aria-describedby="timeoutUnit">
+              <span id="timeoutUnit">小时</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button-secondary" type="submit">保存设置</button>
+          <button class="button button-quiet" id="loadSettings" type="button">重新读取</button>
+        </div>
+        <p class="feedback" id="settingsMsg" role="status"></p>
+      </form>
     </section>
 
-    <section class="card">
-      <h2>Status</h2>
-      <div class="row">
-        <button class="secondary" onclick="loadStatus()">Refresh Status</button>
-      </div>
-      <pre id="statusBox">Please enter an API key first.</pre>
+    <section class="settings-panel" aria-labelledby="key-title">
+      <h2 id="key-title">访问密钥</h2>
+      <form id="keyForm">
+        <div class="field">
+          <label for="apiKey">API Key</label>
+          <input id="apiKey" type="password" placeholder="输入 API Key" autocomplete="off" required>
+        </div>
+        <div class="form-actions">
+          <button class="button button-secondary" type="submit">保存密钥</button>
+          <button class="button button-quiet" id="clearKey" type="button">清除密钥</button>
+        </div>
+        <p class="feedback" id="keyMsg" role="status"></p>
+      </form>
     </section>
-
-    <section class="card">
-      <h2>Actions</h2>
-      <div class="row">
-        <button class="primary" onclick="doCheckin()">Check In</button>
-        <button class="secondary" onclick="scanNow()">Scan & Notify</button>
-      </div>
-      <div id="actionMsg" class="message"></div>
-    </section>
-
-    <section class="card">
-      <h2>Settings</h2>
-
-      <label>Email for notification</label>
-      <input id="settingsEmail" type="email" placeholder="example@email.com">
-
-      <label>Timeout hours</label>
-      <input id="settingsTimeout" type="number" placeholder="72">
-
-      <div class="row">
-        <button class="secondary" onclick="loadSettings()">Load Settings</button>
-        <button class="primary" onclick="saveSettings()">Save Settings</button>
-      </div>
-
-      <div id="settingsMsg" class="message"></div>
-   </section>
-  </main>
-
-  <script src="/static/app.js"></script>
-</body>
-</html>
+  </div>
+{% endblock %}

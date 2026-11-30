@@ -1,116 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alive Checkin</title>
-  <link rel="stylesheet" href="/static/style.css" />
+{% extends "base.html" %}
+{% block title %}快捷签到{% endblock %}
+{% block page_class %}page-quick{% endblock %}
+
+{% block head %}
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="manifest" href="/static/manifest.json">
-</head>
-<body class="checkin-page-body">
-  <main class="checkin-page">
-    <div class="checkin-panel">
-      <div class="checkin-eyebrow">Alive Checkin</div>
-      <h1 class="checkin-title">I AM ALIVE</h1>
-      <p class="checkin-subtitle">Tap once to send a check-in.</p>
+  <link rel="manifest" href="static/manifest.json">
+{% endblock %}
 
-      <div class="checkin-status">
-        <div class="status-label">Last checkin</div>
-        <div id="lastCheckinTime">Loading...</div>
-        <div id="lastCheckinHours"></div>
+{% block navigation %}
+  <a href="./">管理页</a>
+  <a aria-current="page" href="checkin_page">快捷签到</a>
+{% endblock %}
+
+{% block details %}
+  <dialog class="settings-panel key-dialog" id="quickKeyDialog" aria-labelledby="quick-key-title">
+    <h2 id="quick-key-title">输入访问密钥</h2>
+    <form id="quickKeyForm" method="dialog">
+      <div class="field">
+        <label for="quickApiKey">API Key</label>
+        <input id="quickApiKey" type="password" placeholder="输入 API Key" autocomplete="off" required autofocus>
       </div>
-
-      <button class="checkin-big-button" onclick="quickCheckin()">CHECK IN</button>
-
-      <div id="quickMsg" class="checkin-message"></div>
-    </div>
-  </main>
-
-  <script>
-    function getSavedKey() {
-      return localStorage.getItem("alive_api_key") || "";
-    }
-
-    async function loadStatus() {
-      const key = getSavedKey();
-
-      if (!key) {
-        document.getElementById("lastCheckinTime").textContent = "No API key";
-        document.getElementById("lastCheckinHours").textContent = "";
-        return;
-      }
-
-      try {
-        const res = await fetch("/status", {
-          headers: {
-            "X-API-Key": key
-          }
-        });
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          throw new Error(data.detail ? JSON.stringify(data.detail, null, 2) : JSON.stringify(data, null, 2));
-        }
-
-        if (!data.last_checkin) {
-          document.getElementById("lastCheckinTime").textContent = "No checkin yet";
-          document.getElementById("lastCheckinHours").textContent = "";
-          return;
-        }
-
-        document.getElementById("lastCheckinTime").textContent =
-          new Date(data.last_checkin).toLocaleString();
-
-        document.getElementById("lastCheckinHours").textContent =
-          data.hours_since_checkin.toFixed(1) + " hours ago";
-      } catch (err) {
-        document.getElementById("lastCheckinTime").textContent = "Status error";
-        document.getElementById("lastCheckinHours").textContent = "";
-      }
-    }
-
-    async function quickCheckin() {
-      let key = getSavedKey();
-
-      if (!key) {
-        key = prompt("Enter API key");
-        if (!key) {
-          document.getElementById("quickMsg").textContent = "No API key provided.";
-          return;
-        }
-        localStorage.setItem("alive_api_key", key.trim());
-        key = key.trim();
-      }
-
-      const msg = document.getElementById("quickMsg");
-      msg.textContent = "Sending...";
-
-      try {
-        const res = await fetch("/checkin", {
-          method: "POST",
-          headers: {
-            "X-API-Key": key
-          }
-        });
-
-        const data = await res.json();
-
-        if (!res.ok) {
-          throw new Error(data.detail ? JSON.stringify(data.detail, null, 2) : JSON.stringify(data, null, 2));
-        }
-
-        msg.textContent = "Checkin success at " + data.time;
-        await loadStatus();
-      } catch (err) {
-        msg.textContent = "Checkin failed: " + err.message;
-      }
-    }
-
-    loadStatus();
-  </script>
-</body>
-</html>
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">保存并签到</button>
+        <button class="button button-quiet" id="cancelQuickKey" type="button">取消</button>
+      </div>
+    </form>
+  </dialog>
+{% endblock %}
