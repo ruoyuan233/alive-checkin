@@ -1,15 +1,11 @@
-{% extends "base.html" %}
+{% extends "index.html" %}
 {% block title %}快捷签到{% endblock %}
 {% block page_class %}page-quick{% endblock %}
 {% block head %}
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="static/manifest.json">
 {% endblock %}
 {% block navigation %}
-  <a href="./">管理页</a>
-  <a aria-current="page" href="checkin_page">快捷签到</a>
-{% endblock %}
-{% block details %}
-  <p class="account-hint">请先登录自己的账号，再点击签到。登录和注册不会自动提交签到。</p>
+  <a href="./{{ "?scene=desk" if request.query_params.get("scene") == "desk" else "" }}">签到簿</a>
+  <a aria-current="page" href="checkin_page{{ "?scene=desk" if request.query_params.get("scene") == "desk" else "" }}">快捷签到</a>
 {% endblock %}

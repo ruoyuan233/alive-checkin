@@ -1,56 +1,71 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN"{% if request.query_params.get("scene") == "desk" %} data-desk-embed{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#241812">
-  <title>{% block title %}{% endblock %} · 死了吗您内</title>
+  <meta name="theme-color" content="#754525">
+  <title>{% block title %}签到簿{% endblock %} · 死了吗您内</title>
   <link rel="icon" href="static/desk-clock.png" type="image/png">
-  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/style.css?v=20261201-notebook-1">
+  <link rel="stylesheet" href="static/desk-scene.css?v=20261201-notebook-5">
   {% block head %}{% endblock %}
-  <script src="static/app.js" defer></script>
+  <script src="static/app.js?v=20261201-notebook-1" defer></script>
 </head>
 <body>
-  <main class="page {% block page_class %}{% endblock %}">
-    <nav class="page-nav" aria-label="页面导航">
-      <a class="desk-link" href="/homepage.html">返回书桌</a>
-      {% block navigation %}{% endblock %}
-      <span class="account-name" id="accountName">尚未登录</span>
-      <button class="button button-secondary" id="openAuth" type="button">登录 / 注册</button>
-      <button class="button button-quiet" id="logoutButton" type="button" hidden>退出登录</button>
-    </nav>
-
-    <section class="instrument" aria-labelledby="project-title">
-      <div class="instrument-content">
-        <h1 id="project-title">死了吗您内</h1>
-
-        <div class="readout" role="status" aria-atomic="true">
-          <div class="readout-header">
-            <span class="readout-label">签到状态</span>
-            <span class="status-chip" id="checkinState" data-tone="neutral">正在读取</span>
-          </div>
-          <div class="readout-time">
-            <span class="readout-label">最近签到</span>
-            <time id="lastCheckinTime" hidden></time>
-            <span id="noCheckinTime">—</span>
-          </div>
-          <p class="status-detail" id="lastCheckinHours"></p>
+  <div class="desk-camera">
+    <div class="desk-surface">
+      <nav class="page-nav" aria-label="页面导航">
+        <a class="desk-link" href="/homepage.html" target="_top">返回书桌</a>
+        <div class="account-controls">
+          <span class="account-name" id="accountName">尚未登录</span>
+          <button class="button button-secondary" id="openAuth" type="button">登录 / 注册</button>
+          <button class="button button-quiet" id="logoutButton" type="button" hidden>退出登录</button>
         </div>
-
-        <div class="instrument-actions">
-          <button class="button button-primary checkin-button" id="checkinButton" type="button">立即签到</button>
-          {% block actions %}{% endblock %}
-        </div>
-        <p class="feedback checkin-feedback" id="checkinMsg" role="status"></p>
-      </div>
-
-      <div class="clock-display" aria-hidden="true">
-        <img src="static/desk-clock.png" width="345" height="451" alt="">
-      </div>
-    </section>
-
-    {% block details %}{% endblock %}
-  </main>
+      </nav>
+      <main class="page desk-composition {% block page_class %}{% endblock %}">
+        <img class="desk-clock" src="static/clock-overhead.svg" width="160" height="94" alt="">
+        <article class="notebook" aria-label="个人签到簿">
+          <section class="paper leaf-left" aria-labelledby="project-title">
+            <div class="paper-content">
+              <p class="book-eyebrow">日常留痕 · 个人签到簿</p>
+              <h1 id="project-title">死了吗您内</h1>
+              <p class="book-intro">在这里，记下今天平安的你。</p>
+              <div class="readout" role="status" aria-atomic="true">
+                <div class="readout-header">
+                  <span class="readout-label">当前签到状态</span>
+                  <span class="status-chip" id="checkinState" data-tone="neutral">正在读取</span>
+                </div>
+                <div class="readout-time">
+                  <span class="readout-label">最近一次签到</span>
+                  <time id="lastCheckinTime" hidden></time>
+                  <span id="noCheckinTime">还没有记录</span>
+                </div>
+                <p class="status-detail" id="lastCheckinHours"></p>
+              </div>
+              <button class="button button-quiet" id="refreshStatus" type="button">刷新状态</button>
+              <div class="book-note">
+                <span class="note-rule"></span>
+                <p>每一次签到，<br>都是一句「我还好」。</p>
+                <small>记录只属于当前登录的你。</small>
+              </div>
+              <nav class="book-navigation" aria-label="签到页面">{% block navigation %}{% endblock %}</nav>
+            </div>
+            <div class="book-cover" aria-hidden="true"><span>日常留痕</span><strong>签到簿</strong><i>每一天，都在这里。</i></div>
+          </section>
+          <section class="paper leaf-right" aria-labelledby="today-title">
+            <div class="paper-content">
+              <p class="book-eyebrow">写给今天</p>
+              <h2 id="today-title">平安，签个到。</h2>
+              <p class="action-caption">轻轻一点，重新开始你的提醒计时。</p>
+              <button class="button button-primary checkin-button" id="checkinButton" type="button">立即签到</button>
+              <p class="feedback checkin-feedback" id="checkinMsg" role="status"></p>
+              {% block details %}{% endblock %}
+            </div>
+          </section>
+        </article>
+      </main>
+    </div>
+  </div>
   <dialog class="settings-panel account-dialog" id="authDialog" aria-labelledby="authTitle">
     <div class="account-dialog-header">
       <h2 id="authTitle">登录账号</h2>

@@ -1,32 +1,24 @@
 {% extends "base.html" %}
-{% block title %}管理页{% endblock %}
-
+{% block title %}签到簿{% endblock %}
 {% block navigation %}
-  <a aria-current="page" href="./">管理页</a>
-  <a href="checkin_page">快捷签到</a>
+  <a aria-current="page" href="./{{ "?scene=desk" if request.query_params.get("scene") == "desk" else "" }}">签到簿</a>
+  <a href="checkin_page{{ "?scene=desk" if request.query_params.get("scene") == "desk" else "" }}">快捷签到</a>
 {% endblock %}
-
-{% block actions %}
-  <button class="button button-secondary" id="refreshStatus" type="button">刷新状态</button>
-  <button class="button button-secondary" id="scanButton" type="button">检查并通知</button>
-{% endblock %}
-
 {% block details %}
-  <div class="settings-grid">
-    <section class="settings-panel" aria-labelledby="settings-title">
-      <h2 id="settings-title">提醒设置</h2>
-      <p class="account-hint">只影响当前账号。未签到时不会开始计时。</p>
-      <form id="settingsForm">
-        <fieldset id="settingsFields" disabled>
+  <section class="reminder-settings" aria-labelledby="settings-title">
+    <h3 id="settings-title">提醒设置</h3>
+    <p class="account-hint">登录后可修改。首次签到后开始计时。</p>
+    <form id="settingsForm">
+      <fieldset id="settingsFields" disabled>
         <div class="settings-fields">
           <div class="field">
             <label for="settingsEmail">提醒邮箱</label>
-            <input id="settingsEmail" type="email" placeholder="name@example.com">
+            <input id="settingsEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com">
           </div>
           <div class="field">
             <label for="settingsTimeout">超时时间</label>
             <div class="field-with-unit">
-              <input id="settingsTimeout" type="number" min="0.001" max="8760" step="any" placeholder="72" aria-describedby="timeoutUnit" required>
+              <input id="settingsTimeout" name="timeout" type="number" min="0.001" max="8760" step="any" placeholder="72" aria-describedby="timeoutUnit" required inputmode="decimal">
               <span id="timeoutUnit">小时</span>
             </div>
           </div>
@@ -35,16 +27,13 @@
           <button class="button button-secondary" type="submit">保存设置</button>
           <button class="button button-quiet" id="loadSettings" type="button">重新读取</button>
         </div>
-        </fieldset>
-        <p class="feedback" id="settingsMsg" role="status"></p>
-      </form>
-    </section>
-
-    <section class="settings-panel" aria-labelledby="account-help-title">
-      <h2 id="account-help-title">自己的签到节奏</h2>
-      <p>注册账号后，设置你的提醒邮箱和超时时间，再完成第一次签到。</p>
-      <p>每次签到都会重新开始你的计时。到期仍未签到时，系统会向你设置的邮箱发送提醒。</p>
-      <p class="account-hint">管理页与快捷签到页使用同一登录状态。使用完公共设备后，请退出登录。</p>
-    </section>
-  </div>
+      </fieldset>
+      <p class="feedback" id="settingsMsg" role="status"></p>
+    </form>
+    <details class="reminder-help">
+      <summary>提醒如何工作</summary>
+      <p>每次签到都会重新计时。超时后可检查并向当前账号设置的邮箱发送提醒；未签到时不会开始计时。</p>
+      <button class="button button-secondary" id="scanButton" type="button" disabled>检查并通知</button>
+    </details>
+  </section>
 {% endblock %}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 94">
+  <defs>
+    <linearGradient id="case" x1=".12" x2=".91" y1=".1" y2=".88" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffce73"/><stop offset=".38" stop-color="#bd7131"/><stop offset=".7" stop-color="#79411f"/><stop offset="1" stop-color="#d39042"/>
+    </linearGradient>
+    <radialGradient id="bell" cx=".34" cy=".28" r=".72">
+      <stop stop-color="#fff0b3"/><stop offset=".38" stop-color="#ffc766"/><stop offset=".76" stop-color="#ba6b2b"/><stop offset="1" stop-color="#7e421d"/>
+    </radialGradient>
+    <linearGradient id="handle" x2="0" y2="1"><stop stop-color="#ffe39a"/><stop offset=".53" stop-color="#cb823b"/><stop offset="1" stop-color="#78401d"/></linearGradient>
+  </defs>
+  <path d="M6 52C10 23 28 11 78 11s75 14 77 42l-5 17c-13 17-40 22-72 22S18 86 8 69Z" fill="#612f1b"/>
+  <path d="M7 47C9 22 34 9 78 9s73 14 76 37l-5 18c-12 16-41 21-71 21S22 80 10 64Z" fill="url(#case)" stroke="#a55b29" stroke-width="2"/>
+  <path d="M11 63c26 21 115 24 137-3" fill="none" stroke="#ffce70" stroke-opacity=".67" stroke-width="2.5"/>
+  <path d="M54 27c-2-10 6-16 14-17h23c11 0 17 6 15 17" fill="none" stroke="#7a411e" stroke-width="11"/>
+  <path d="M54 24c-2-10 6-16 14-17h23c11 0 17 6 15 17" fill="none" stroke="url(#handle)" stroke-width="7"/>
+  <path d="M31 19c16 0 27 11 27 25 0 11-10 20-24 20C17 64 7 56 7 45c0-13 9-25 24-26Zm96 0c16 0 26 12 26 25 0 12-11 20-27 20-14 0-25-9-25-20 0-13 11-25 26-25Z" fill="url(#bell)" stroke="#974d21" stroke-width="2"/>
+  <ellipse cx="80" cy="39" rx="10" ry="7" fill="url(#bell)" stroke="#9e5426"/>
+</svg>
