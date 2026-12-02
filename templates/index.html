@@ -6,7 +6,10 @@
 {% endblock %}
 {% block details %}
   <section class="reminder-settings" aria-labelledby="settings-title">
-    <h3 id="settings-title">提醒设置</h3>
+    <div class="reminder-settings-heading">
+      <h3 id="settings-title">提醒设置</h3>
+      <button class="button button-quiet" id="openReminderEditor" type="button" aria-haspopup="dialog">自定义邮件</button>
+    </div>
     <p class="account-hint">登录后可修改。首次签到后开始计时。</p>
     <form id="settingsForm">
       <fieldset id="settingsFields" disabled>
@@ -36,4 +39,33 @@
       <button class="button button-secondary" id="scanButton" type="button" disabled>检查并通知</button>
     </details>
   </section>
+{% endblock %}
+{% block dialogs %}
+  <dialog class="settings-panel account-dialog reminder-editor" id="reminderEditor" aria-labelledby="reminderEditorTitle">
+    <div class="account-dialog-header">
+      <h2 id="reminderEditorTitle">自定义提醒邮件</h2>
+      <button class="button button-quiet" id="closeReminderEditor" type="button">关闭</button>
+    </div>
+    <form id="reminderEditorForm">
+      <fieldset id="reminderEditorFields" disabled>
+        <div class="field">
+          <label for="settingsSubject">邮件主题</label>
+          <input id="settingsSubject" type="text" maxlength="200" placeholder="留空时使用默认主题">
+        </div>
+        <div class="field">
+          <label for="settingsBody">邮件正文</label>
+          <textarea id="settingsBody" rows="5" maxlength="20000" placeholder="留空时使用默认正文"></textarea>
+        </div>
+        <div class="field">
+          <ul class="reminder-attachments" id="settingsAttachments" aria-label="已保存的附件" hidden></ul>
+          <label for="settingsFiles">添加附件</label>
+          <input id="settingsFiles" type="file" multiple aria-describedby="attachmentHelp"
+                 data-max-files="{{ max_attachments }}" data-max-bytes="{{ max_attachment_bytes }}">
+          <small id="attachmentHelp">最多 {{ max_attachments }} 个附件，合计 {{ max_attachment_mib }} MiB。</small>
+        </div>
+        <button class="button button-primary" type="submit">保存邮件内容</button>
+      </fieldset>
+      <p class="feedback" id="reminderEditorMsg" role="status"></p>
+    </form>
+  </dialog>
 {% endblock %}

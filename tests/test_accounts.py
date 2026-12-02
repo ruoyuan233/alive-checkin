@@ -128,6 +128,10 @@ def test_pages_share_auth_ui_and_subpath_links(client):
         assert 'id="authDialog"' in response.text
         assert 'static/app.js' in response.text
         assert 'href="checkin_page"' in response.text
+    for path in ('/', '/checkin_page'):
+        embedded = client.get(path, params={'scene': 'desk'})
+        assert '<html lang="zh-CN" data-desk-embed>' in embedded.text
+        assert 'data-desk-embed' not in client.get(path).text
 
 
 def test_authentication_is_rate_limited(client):

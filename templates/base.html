@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#754525">
   <title>{% block title %}签到簿{% endblock %} · 死了吗您内</title>
   <link rel="icon" href="static/desk-clock.png" type="image/png">
-  <link rel="stylesheet" href="static/style.css?v=20261201-notebook-1">
+  <link rel="stylesheet" href="static/style.css?v=20261202-layout-cleanup">
   <link rel="stylesheet" href="static/desk-scene.css?v=20261201-notebook-5">
   {% block head %}{% endblock %}
-  <script src="static/app.js?v=20261201-notebook-1" defer></script>
+  <script src="static/app.js?v=20261202-mail-dialog" defer></script>
 </head>
 <body>
   <div class="desk-camera">
@@ -94,5 +94,6 @@
       <p class="feedback" id="authMsg" role="status"></p>
     </form>
   </dialog>
+  {% block dialogs %}{% endblock %}
 </body>
 </html>
